@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Himanshu — Portfolio</title>
+  <style>
+    :root{
+      --bg: #f2f2f2;
+      --card: #ffffff;
+      --muted: #666;
+      --accent: #0f62fe;
+      --gold: #ffd700;
+    }
+
+    [data-theme="dark"]{
+      --bg: #0b0b0d;
+      --card: #0f1113;
+      --muted: #9aa0a6;
+      --accent: #7cc0ff;
+      --gold: #f0c04a;
+      color-scheme: dark;
+    }
+
+    *{box-sizing: border-box}
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Inter, system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      color: #111;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background .35s ease, color .35s ease;
+    }
+
+    header{
+      background: linear-gradient(135deg, #111827 0%, #0f172a 100%);
+      color: white;
+      padding: 28px 20px;
+    }
+
+    .container{max-width:1100px;margin:0 auto;padding:0 18px}
+
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .avatar{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#ffb84d);display:flex;align-items:center;justify-content:center;font-weight:700;color:#222}
+    .brand h1{margin:0;font-size:20px}
+    .brand p{margin:0;font-size:12px;opacity:.9}
+
+    nav{display:flex;gap:12px;flex-wrap:wrap}
+    nav a{color: #ffd700;text-decoration:none;font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;padding:48px 0}
+    .hero .lead{max-width:640px}
+    .lead h2{font-size:34px;margin:0 0 12px;line-height:1.05;color:var(--gold)}
+    .lead p{margin:0 0 18px;color:var(--muted)}
+    .cta{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:10px;background:var(--accent);color:white;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(15,98,254,.18);}
+
+    .hero-card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 16px rgba(2,6,23,.12)}
+    .hero-card h3{margin:0 0 6px}
+    .meta{font-size:13px;color:var(--muted)}
+
+    /* Projects */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    .card{background:var(--card);padding:16px;border-radius:12px;border:1px solid rgba(0,0,0,0.04);box-shadow:0 6px 18px rgba(2,6,23,.06);transition:transform .28s ease,box-shadow .28s ease}
+    .card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(2,6,23,.12)}
+    .card h4{margin:0 0 8px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .tags{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(15,98,254,.08);color:var(--accent);}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+    form{background:var(--card);padding:16px;border-radius:12px;border:1px solid rgba(0,0,0,0.04)}
+    .field{display:flex;flex-direction:column;margin-bottom:12px}
+    label{font-size:13px;margin-bottom:6px;color:var(--muted)}
+    input, textarea{padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);font-size:14px;background:transparent}
+    textarea{min-height:120px;resize:vertical}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:white;text-decoration:none;font-weight:700}
+
+    footer{padding:20px 0;margin-top:28px;text-align:center;color:var(--muted)}
+
+    /* small screens */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:600px){
+      .grid{grid-template-columns:1fr}
+      .topbar{flex-direction:column;align-items:flex-start}
+      .avatar{width:48px;height:48px}
+      .lead h2{font-size:26px}
+    }
+
+    /* subtle entrance animations */
+    .reveal{opacity:0;transform:translateY(14px);animation:reveal .6s forwards;}
+    .reveal.delay{animation-delay:.14s}
+    @keyframes reveal{to{opacity:1;transform:none}}
+
+  </style>
+</head>
+<body data-theme="light">
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <div class="avatar">H</div>
+        <div>
+          <h1>Himanshu</h1>
+          <p>Student · Aspiring Full-Stack Developer</p>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:16px">
+        <nav>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button id="themeToggle" title="Toggle dark mode" style="background:transparent;border:0;color:white;cursor:pointer;font-weight:700">🌙</button>
+      </div>
+    </div>
+
+    <div class="container hero">
+      <div class="lead">
+        <h2 class="reveal">I build small projects that solve real problems.</h2>
+        <p class="reveal delay">A learner, devotional singer, and aspiring full-stack dev — blending creativity with code to build things that matter for my village and beyond.</p>
+        <a class="cta reveal" href="#projects">See Projects →</a>
+      </div>
+
+      <aside class="hero-card reveal delay">
+        <h3>Quick Bio</h3>
+        <p class="meta">Uttar Pradesh · Student · 21 yrs</p>
+        <p style="margin-top:12px">Focused on HTML, CSS, JavaScript and entrepreneurship. Practicing responsive & semantic design.</p>
+      </aside>
+    </div>
+  </header>
+
+  <main class="container" style="padding:28px 18px">
+
+    <section id="about" class="reveal">
+      <h2>About</h2>
+      <p>Hi! I'm Himanshu. I build small, useful web projects while learning full-stack development. I also enjoy singing, gardening, and dreaming of creating local employment through tech-driven businesses.</p>
+    </section>
+
+    <section id="skills" class="reveal delay" style="margin-top:18px">
+      <h2>Skills</h2>
+      <ul style="line-height:1.7;color:var(--muted)">
+        <li>HTML, CSS (responsive & semantic)</li>
+        <li>JavaScript (vanilla) & basic frontend DOM</li>
+        <li>Design fundamentals & accessibility basics</li>
+        <li>Problem solving & product thinking</li>
+      </ul>
+    </section>
+
+    <section id="projects" style="margin-top:18px">
+      <h2 class="reveal">Projects</h2>
+      <div class="grid reveal delay">
+        <div class="card">
+          <h4>Personal Website</h4>
+          <p>A responsive semantic site (this portfolio). Built with plain HTML/CSS and progressive enhancement.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+        </div>
+
+        <div class="card">
+          <h4>Devotional Playlist</h4>
+          <p>A lightweight audio playlist page with media controls and clean UX for devotional singers.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">Audio</span></div>
+        </div>
+
+        <div class="card">
+          <h4>Mini To-Do App</h4>
+          <p>Vanilla JS app to manage tasks, practicing DOM manipulation and localStorage.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">localStorage</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:22px" class="reveal delay">
+      <h2>Contact</h2>
+      <div class="contact">
+        <form id="contactForm" onsubmit="return handleSubmit(event)">
+          <div class="field"><label for="name">Name</label><input id="name" name="name" required placeholder="Your name"></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div>
+          <div class="field"><label for="message">Message</label><textarea id="message" name="message" required placeholder="What would you like to say?"></textarea></div>
+          <button class="btn" type="submit">Send Message</button>
+        </form>
+
+        <aside style="padding:12px;border-radius:12px;background:var(--card);border:1px solid rgba(0,0,0,0.04)">
+          <h3>Other ways</h3>
+          <p class="meta">Email: <a href="mailto:your-email@example.com">your-email@example.com</a></p>
+          <p class="meta">Phone: +91 XXXXXXXXXX</p>
+          <p style="margin-top:12px;color:var(--muted)">Tip: You can inspect this page and modify live styles to practice.</p>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 Himanshu · Built with ♥ using plain HTML/CSS/JS</p>
+    </footer>
+  </main>
+
+  <script>
+    // Dark mode toggle
+    const toggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const stored = localStorage.getItem('theme');
+    if(stored){document.body.setAttribute('data-theme', stored); toggle.textContent = stored === 'dark' ? '☀️' : '🌙'}
+    toggle.addEventListener('click', ()=>{
+      const current = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.body.setAttribute('data-theme', current);
+      localStorage.setItem('theme', current);
+      toggle.textContent = current === 'dark' ? '☀️' : '🌙';
+    });
+
+    // Simple form handler (frontend only)
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name||!email||!message){alert('Please fill all fields');return false}
+      // For demo: open mail client
+      const subject = encodeURIComponent('Portfolio contact from '+name);
+      const body = encodeURIComponent(message + '
+
+' + 'Contact: ' + email);
+      window.location.href = `mailto:your-email@example.com?subject=${subject}&body=${body}`;
+      return false;
+    }
+
+    // Small reveal on load for elements with .reveal
+    window.addEventListener('load', ()=>{
+      document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.animationDelay = (i*80)+'ms'})
+    })
+  </script>
+</body>
+</html>
